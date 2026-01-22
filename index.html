@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maya Smaili - Data & Software Engineer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --dark-blue: #1e3a8a;
+            --navy: #1e3a8a;
+            --light-bg: #f8fafc;
+            --white: #ffffff;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border-light: #e5e7eb;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            
+            /* Dark mode variables */
+            --dark-bg-main: #0f172a;
+            --dark-bg-card: #1e293b;
+            --dark-text: #f1f5f9;
+            --dark-text-light: #cbd5e1;
+            --dark-border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            background-color: var(--dark-bg-main);
+            color: var(--dark-text);
+        }
+
+        /* ======================
+           HEADER & NAVIGATION
+        ====================== */
+        .header {
+            background: var(--navy);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1rem;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .logo:hover {
+            opacity: 0.9;
+        }
+
+        /* Desktop Navigation */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item {
+            margin: 0;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 1rem 1.25rem;
+            height: 70px;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+            background-color: rgba(255,255,255,0.1);
+            border-bottom-color: #60a5fa;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu-btn:hover {
+            color: #cbd5e1;
+        }
+
+        /* Theme Toggle */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .theme-toggle:hover {
+            color: white;
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .theme-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: var(--white);
+            box-shadow: var(--shadow-lg);
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            display: none;
+            min-width: 120px;
+            z-index: 1001;
+            border: 1px solid var(--border-light);
+        }
+
+        body.dark-mode .theme-dropdown {
+            background: var(--dark-bg-card);
+            border-color: var(--dark-border);
+        }
+
+        .theme-dropdown.show {
+            display: block;
+            animation: fadeInDown 0.3s ease-out;
+        }
+
+        .theme-option {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: background 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .theme-option {
+            color: var(--dark-text);
+        }
+
+        .theme-option:hover {
+            background: var(--light-bg);
+        }
+
+        body.dark-mode .theme-option:hover {
+            background: var(--dark-bg-main);
+        }
+
+        /* Mobile Navigation Overlay */
+        .mobile-nav-overlay {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            height: calc(100vh - 70px);
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 999;
+            backdrop-filter: blur(4px);
+        }
+
+        .mobile-nav-overlay.show {
+            display: block;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .mobile-nav-menu {
+            background: var(--navy);
+            width: 280px;
+            height: 100%;
+            padding: 2rem 0;
+            animation: slideInLeft 0.3s ease-out;
+        }
+
+        body.dark-mode .mobile-nav-menu {
+            background: var(--dark-bg-card);
+        }
+
+        .mobile-nav-item {
+            margin: 0;
+        }
+
+        .mobile-nav-link {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            font-weight: 500;
+        }
+
+        body.dark-mode .mobile-nav-link {
+            color: var(--dark-text-light);
+        }
+
+        .mobile-nav-link:hover,
+        .mobile-nav-link.active {
+            color: white;
+            background-color: rgba(255,255,255,0.1);
+            border-left-color: #60a5fa;
+        }
+
+        body.dark-mode .mobile-nav-link:hover,
+        body.dark-mode .mobile-nav-link.active {
+            color: var(--dark-text);
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        /* ======================
+           MAIN LAYOUT
+        ====================== */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            min-height: calc(100vh - 70px);
+            transition: grid-template-columns 0.3s ease;
+        }
+
+        .main-layout.sidebar-collapsed {
+            grid-template-columns: 0px 1fr;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--white);
+            padding: 2rem;
+            border-right: 1px solid var(--border-light);
+            overflow-y: auto;
+            height: calc(100vh - 70px);
+            position: sticky;
+            top: 70px;
+            transition: all 0.3s ease;
+        }
+
+        .main-layout.sidebar-collapsed .sidebar {
+            transform: translateX(-100%);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        body.dark-mode .sidebar {
+            background: var(--dark-bg-card);
+            border-right-color: var(--dark-border);
+        }
+
+        /* Sidebar Toggle Button */
+        .sidebar-toggle {
+            position: fixed;
+            top: 50%;
+            left: 350px;
+            transform: translateY(-50%);
+            background: var(--navy);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 60px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-toggle:hover {
+            background: var(--dark-blue);
+            left: 360px;
+        }
+
+        .main-layout.sidebar-collapsed .sidebar-toggle {
+            left: 0px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .main-layout.sidebar-collapsed .sidebar-toggle:hover {
+            left: 10px;
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: white;
+            margin: 0 auto 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;    
+            object-position: center;
+}
+
+
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .profile-name {
+            color: var(--dark-text);
+        }
+
+        .profile-title {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        body.dark-mode .profile-title {
+            color: var(--dark-text-light);
+        }
+
+        .profile-university {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .profile-university:hover {
+            color: var(--navy);
+            text-decoration: underline;
+        }
+
+        .profile-lab {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin: 0.5rem 0 2rem;
+        }
+
+        body.dark-mode .profile-lab {
+            color: var(--dark-text-light);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-link {
+            width: 36px;
+            height: 36px;
+            background: #374151;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .social-link:hover {
+            background: var(--navy);
+            transform: translateY(-2px);
+        }
+
+        .sidebar-content {
+            text-align: left;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-section h3 {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        body.dark-mode .sidebar-section h3 {
+            color: var(--dark-text);
+        }
+
+        .sidebar-section ul {
+            list-style: none;
+        }
+
+        .sidebar-section li {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        body.dark-mode .sidebar-section li {
+            color: var(--dark-text-light);
+        }
+
+        .sidebar-section li:hover {
+            color: var(--text-dark);
+        }
+
+        body.dark-mode .sidebar-section li:hover {
+            color: var(--dark-text);
+        }
+
+        .education-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        body.dark-mode .education-item {
+            border-bottom-color: var(--dark-border);
+        }
+
+        .education-item:last-child {
+            border-bottom: none;
+        }
+
+        .education-degree {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        body.dark-mode .education-degree {
+            color: var(--dark-text);
+        }
+
+        .education-year {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .education-year {
+            color: var(--dark-text-light);
+        }
+
+        .education-school {
+            color: #3b82f6;
+            font-size: 0.9rem;
+        }
+
+        .twitter-section {
+            background: var(--light-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        body.dark-mode .twitter-section {
+            background: var(--dark-bg-main);
+            border-color: var(--dark-border);
+        }
+
+        .twitter-section p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        body.dark-mode .twitter-section p {
+            color: var(--dark-text-light);
+        }
+
+        /* ======================
+           MAIN CONTENT
+        ====================== */
+        .main-content {
+            background: var(--light-bg);
+            padding: 2rem;
+            overflow-y: auto;
+            min-height: calc(100vh - 70px);
+        }
+
+        body.dark-mode .main-content {
+            background: var(--dark-bg-main);
+        }
+
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        body.dark-mode .page-title {
+            color: var(--dark-text);
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-light);
+        }
+
+        body.dark-mode .content-card {
+            background: var(--dark-bg-card);
+            border-color: var(--dark-border);
+        }
+
+        .content-card p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        body.dark-mode .content-card p {
+            color: var(--dark-text-light);
+        }
+
+        .content-card a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .content-card a:hover {
+            text-decoration: underline;
+        }
+
+        .home-subtitle {
+            color: var(--text-dark);
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem 0;
+        }
+
+        body.dark-mode .home-subtitle {
+            color: var(--dark-text);
+        }
+
+        /* ======================
+           PROJECTS SECTION
+        ====================== */
+        .projects-filter {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--navy);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+        }
+
+        body.dark-mode .project-card {
+            background: var(--dark-bg-card);
+            border-color: var(--dark-border);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-image {
+            height: 200px;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-image i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .project-content {
+            padding: 2rem;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .project-title {
+            color: var(--dark-text);
+        }
+
+        .project-description {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        body.dark-mode .project-description {
+            color: var(--dark-text-light);
+        }
+
+        /* ======================
+           EXPERIENCE TIMELINE
+        ====================== */
+        .timeline-container {
+            max-width: 900px;
+        }
+
+        .timeline {
+            position: relative;
+            margin-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: -3rem;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, #3b82f6, #1e40af);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -3.75rem;
+            top: 0.5rem;
+            width: 16px;
+            height: 16px;
+            background: #3b82f6;
+            border-radius: 50%;
+            border: 4px solid var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        body.dark-mode .timeline-dot {
+            border-color: var(--dark-bg-card);
+        }
+
+        .experience-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow);
+        }
+
+        body.dark-mode .experience-card {
+            background: var(--dark-bg-card);
+            border-color: var(--dark-border);
+        }
+
+        .experience-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .experience-title {
+            color: var(--dark-text);
+        }
+
+        .experience-company {
+            color: #3b82f6;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .experience-date {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        body.dark-mode .experience-date {
+            color: var(--dark-text-light);
+        }
+
+        .experience-description {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        body.dark-mode .experience-description {
+            color: var(--dark-text-light);
+        }
+
+        .experience-description ul {
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .experience-description li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* ======================
+           CV SECTION
+        ====================== */
+        .cv-section {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .cv-preview {
+            width: 100%;
+            max-width: 800px;
+            height: 600px;
+            margin: 2rem auto;
+            border: 2px solid var(--border-light);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            background: var(--white);
+        }
+
+        body.dark-mode .cv-preview {
+            border-color: var(--dark-border);
+            background: var(--dark-bg-card);
+        }
+
+        .cv-preview iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .cv-preview-fallback {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        body.dark-mode .cv-preview-fallback {
+            color: var(--dark-text-light);
+        }
+
+        .cv-preview-fallback i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--navy);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .download-btn:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ======================
+           FUN SECTION
+        ====================== */
+        .fun-intro {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        body.dark-mode .fun-intro {
+            color: var(--dark-text-light);
+        }
+
+        .fun-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .fun-item {
+            text-align: center;
+        }
+
+        .fun-image {
+            width: 100%;
+            height: 150px;
+            background: var(--light-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        body.dark-mode .fun-image {
+            background: var(--dark-bg-main);
+            border-color: var(--dark-border);
+        }
+
+        .fun-image:hover {
+            transform: scale(1.05);
+        }
+
+        .fun-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .fun-image i {
+            font-size: 2.5rem;
+            color: var(--text-light);
+        }
+
+        body.dark-mode .fun-image i {
+            color: var(--dark-text-light);
+        }
+
+        .fun-caption {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        body.dark-mode .fun-caption {
+            color: var(--dark-text-light);
+        }
+
+        /* ======================
+           CONTACT SECTION
+        ====================== */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+        }
+
+        body.dark-mode .contact-form {
+            background: var(--dark-bg-card);
+            border-color: var(--dark-border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        body.dark-mode .form-group label {
+            color: var(--dark-text);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--white);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group textarea {
+            background: var(--dark-bg-main);
+            border-color: var(--dark-border);
+            color: var(--dark-text);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .recaptcha {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            padding: 1rem;
+            text-align: center;
+            border-radius: 8px;
+            color: #666;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .recaptcha {
+            background: var(--dark-bg-main);
+            border-color: var(--dark-border);
+            color: var(--dark-text-light);
+        }
+
+        .submit-btn {
+            background: var(--navy);
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .submit-btn:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-info {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+        }
+
+        body.dark-mode .contact-info {
+            background: var(--dark-bg-card);
+            border-color: var(--dark-border);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+            transition: transform 0.3s ease;
+        }
+
+        body.dark-mode .contact-item {
+            color: var(--dark-text-light);
+        }
+
+        .contact-item:hover {
+            transform: translateX(4px);
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-item i {
+            font-size: 1.2rem;
+            color: var(--navy);
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-item a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* ======================
+           MODALS
+        ====================== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 12px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            margin: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        body.dark-mode .modal-content {
+            background: var(--dark-bg-card);
+        }
+
+        .modal-header {
+            background: var(--navy);
+            color: white;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .modal-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-section {
+            margin-bottom: 2rem;
+        }
+
+        .modal-section h4 {
+            color: var(--navy);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .modal-section p,
+        .modal-section ul {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .modal-section p,
+        body.dark-mode .modal-section ul {
+            color: var(--dark-text-light);
+        }
+
+        .modal-section ul {
+            padding-left: 1.5rem;
+        }
+
+        .modal-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .placeholder-content {
+            background: var(--light-bg);
+            border: 2px dashed var(--border-light);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        body.dark-mode .placeholder-content {
+            background: var(--dark-bg-main);
+            border-color: var(--dark-border);
+            color: var(--dark-text-light);
+        }
+
+        /* Project Image in Modal */
+        .modal-project-image {
+            width: 100%;
+            max-width: 600px;
+            height: auto ;
+            object-fit: contain ;
+            border-radius: 8px;
+            margin: 1rem 0;
+            box-shadow: var(--shadow);
+        }
+
+        /* Project Download Section */
+        .project-download-section {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .project-download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--navy);
+            color: white;
+            padding: 0.875rem 1.75rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+        }
+
+        .project-download-btn:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-download-btn.secondary {
+            background: #3b82f6;
+        }
+
+        .project-download-btn.secondary:hover {
+            background: #2563eb;
+        }
+
+        .project-download-btn i {
+            font-size: 1.1rem;
+        }
+
+        /* Project PDF Preview */
+        .project-pdf-preview {
+            width: 100%;
+            height: 500px;
+            margin: 1rem 0;
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: var(--white);
+        }
+
+        body.dark-mode .project-pdf-preview {
+            border-color: var(--dark-border);
+            background: var(--dark-bg-card);
+        }
+
+        .project-pdf-preview iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .pdf-preview-fallback {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-light);
+            font-size: 1rem;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        body.dark-mode .pdf-preview-fallback {
+            color: var(--dark-text-light);
+        }
+
+        .pdf-preview-fallback i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+
+        /* ======================
+           RESPONSIVE DESIGN
+        ====================== */
+        @media (max-width: 1024px) {
+            .main-layout {
+                grid-template-columns: 300px 1fr;
+            }
+            
+            .sidebar {
+                padding: 1.5rem;
+            }
+            
+            .main-content {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Mobile Navigation */
+            .nav-menu {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            /* Hide sidebar toggle on mobile */
+            .sidebar-toggle {
+                display: none;
+            }
+            
+            /* Mobile Layout */
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: relative;
+                height: auto;
+                top: 0;
+                border-right: none;
+                border-bottom: 1px solid var(--border-light);
+                padding: 1.5rem 1rem;
+            }
+            
+            body.dark-mode .sidebar {
+                border-bottom-color: var(--dark-border);
+            }
+            
+            .main-content {
+                padding: 1rem;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .profile-image {
+                width: 150px;
+                height: 150px;
+                font-size: 3rem;
+            }
+            
+            /* CV Preview Mobile */
+            .cv-preview {
+                height: 400px;
+                margin: 1rem auto;
+            }
+            
+            /* Timeline Mobile */
+            .timeline {
+                margin-left: 1.5rem;
+            }
+            
+            .timeline::before {
+                left: -1.5rem;
+            }
+            
+            .timeline-dot {
+                left: -2.25rem;
+            }
+            
+            .timeline-item {
+                padding-left: 1rem;
+            }
+            
+            /* Contact Mobile */
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            /* Projects Mobile */
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-card {
+                margin-bottom: 1rem;
+            }
+            
+            /* Modal Mobile */
+            .modal-content {
+                margin: 1rem;
+                width: calc(100% - 2rem);
+            }
+            
+            .modal-header,
+            .modal-body {
+                padding: 1.5rem;
+            }
+
+            /* Project download buttons mobile */
+            .project-download-section {
+                flex-direction: column;
+            }
+
+            .project-download-btn {
+                width: 100%;
+                justify-content: center;
+                font-size: 0.9rem;
+                padding: 0.75rem 1.25rem;
+            }
+
+            /* PDF preview mobile */
+            .project-pdf-preview {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0 0.5rem;
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .sidebar {
+                padding: 1rem 0.5rem;
+            }
+            
+            .main-content {
+                padding: 0.5rem;
+            }
+            
+            .content-card {
+                padding: 1.5rem;
+            }
+            
+            .profile-image {
+                width: 120px;
+                height: 120px;
+                font-size: 2.5rem;
+            }
+        }
+
+        /* ======================
+           ANIMATIONS
+        ====================== */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        /* ======================
+           UTILITY CLASSES
+        ====================== */
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 2rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .p-0 { padding: 0; }
+        
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Bouton flottant */
+#chatbot-toggle {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #3b82f6, #1e40af);
+    color: #fff;
+    font-size: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10000;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* Fenêtre chatbot */
+#chatbotFrame {
+    position: fixed;
+    bottom: 100px;
+    right: 24px;
+    width: 360px;
+    height: 520px;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+    z-index: 9999;
+
+    /* état fermé */
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+/* état ouvert */
+#chatbotFrame.open {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    #chatbotFrame {
+        width: 90%;
+        height: 80%;
+        right: 5%;
+        bottom: 90px;
+    }
+}
+
+    </style>
+</head>
+
+
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#home" class="logo">Maya Smaili</a>
+            
+            <!-- Desktop Navigation -->
+            <nav>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link active" onclick="showSection('home', this)">
+                            <i class="fas fa-home" style="margin-right: 0.5rem;"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#projects" class="nav-link" onclick="showSection('projects', this)">
+                            <i class="fas fa-laptop-code" style="margin-right: 0.5rem;"></i>Projects
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#experience" class="nav-link" onclick="showSection('experience', this)">
+                            <i class="fas fa-briefcase" style="margin-right: 0.5rem;"></i>Experience
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#cv" class="nav-link" onclick="showSection('cv', this)">
+                            <i class="fas fa-file-alt" style="margin-right: 0.5rem;"></i>CV
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#fun" class="nav-link" onclick="showSection('fun', this)">
+                            <i class="fas fa-heart" style="margin-right: 0.5rem;"></i>Fun
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link" onclick="showSection('contact', this)">
+                            <i class="fas fa-envelope" style="margin-right: 0.5rem;"></i>Contact
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-right">
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars" id="mobile-menu-icon"></i>
+                </button>
+                
+                <!-- Theme Toggle -->
+                <div class="theme-toggle" onclick="toggleThemeDropdown()">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                    <div class="theme-dropdown" id="theme-dropdown">
+                        <a href="#" class="theme-option" onclick="setTheme('light')">
+                            <i class="fas fa-sun" style="margin-right: 0.5rem;"></i>Light
+                        </a>
+                        <a href="#" class="theme-option" onclick="setTheme('dark')">
+                            <i class="fas fa-moon" style="margin-right: 0.5rem;"></i>Dark
+                        </a>
+                        <a href="#" class="theme-option" onclick="setTheme('auto')">
+                            <i class="fas fa-adjust" style="margin-right: 0.5rem;"></i>Auto
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay" onclick="closeMobileMenu()">
+        <nav class="mobile-nav-menu" onclick="event.stopPropagation()">
+            <ul>
+                <li class="mobile-nav-item">
+                    <a href="#home" class="mobile-nav-link active" onclick="showSectionMobile('home', this)">
+                        <i class="fas fa-home" style="margin-right: 0.75rem;"></i>Home
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#projects" class="mobile-nav-link" onclick="showSectionMobile('projects', this)">
+                        <i class="fas fa-laptop-code" style="margin-right: 0.75rem;"></i>Projects
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#experience" class="mobile-nav-link" onclick="showSectionMobile('experience', this)">
+                        <i class="fas fa-briefcase" style="margin-right: 0.75rem;"></i>Experience
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#cv" class="mobile-nav-link" onclick="showSectionMobile('cv', this)">
+                        <i class="fas fa-file-alt" style="margin-right: 0.75rem;"></i>CV
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#fun" class="mobile-nav-link" onclick="showSectionMobile('fun', this)">
+                        <i class="fas fa-heart" style="margin-right: 0.75rem;"></i>Fun
+                    </a>
+                </li>
+                <li class="mobile-nav-item">
+                    <a href="#contact" class="mobile-nav-link" onclick="showSectionMobile('contact', this)">
+                        <i class="fas fa-envelope" style="margin-right: 0.75rem;"></i>Contact
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="main-layout" id="main-layout">
+        <!-- Sidebar Toggle Button -->
+        <button class="sidebar-toggle" onclick="toggleSidebar()" title="Masquer/Afficher la sidebar">
+            <i class="fas fa-chevron-left" id="sidebar-toggle-icon"></i>
+        </button>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="profile-section">
+                <div class="profile-image">
+                    <img src="unnamed.jpg" alt="Maya Profile Image" class="profile-pic">
+                </div>
+                <h1 class="profile-name">Maya Smaili</h1>
+                <div class="profile-title">Data & Software Engineer</div>
+                <a href="#" class="profile-university">Université de Toulouse</a>
+                <div class="profile-lab">Réseau31 - Data Engineering</div>
+                
+                <div class="social-links">
+                    <a href="mailto:mayasmaili26@gmail.com" class="social-link" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="https://github.com/Maya-crypto" class="social-link" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/maya-smaili14/" class="social-link" title="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="social-link" title="ResearchGate">
+                        <i class="fab fa-researchgate"></i>
+                    </a>
+                    <a href="Ingénieur IA et Data____ (1).pdf" class="social-link" title="CV" onclick="showSection('cv', document.querySelector('.nav-link[href=\"#cv\"]'))">CV</a>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-heart"></i> Interests</h3>
+                    <ul>
+                        <li>Intelligence Artificielle</li>
+                        <li>Machine Learning & Deep Learning</li>
+                        <li>Analyse de Données</li>
+                        <li>Vision Artificielle & NLP</li>
+                        <li>IoT & Systèmes Embarqués</li>
+                        <li>ETL & Business Intelligence</li>
+                        <li>Agriculture de Précision</li>
+                        <li>Automatisation Industrielle</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                    
+                    <div class="education-item">
+                        <div class="education-degree">
+                            <i class="fas fa-graduation-cap"></i>
+                            Master 2 ICE_LD, 2025
+                        </div>
+                        <div class="education-school">Université Toulouse Jean Jaurès</div>
+                    </div>
+                    
+                    <div class="education-item">
+                        <div class="education-degree">
+                            <i class="fas fa-graduation-cap"></i>
+                            Master 2 SII, 2025
+                        </div>
+                        <div class="education-school">UMMTO, Tizi-Ouzou</div>
+                    </div>
+                    
+                    <div class="education-item">
+                        <div class="education-degree">
+                            <i class="fas fa-graduation-cap"></i>
+                            Licence Informatique, 2022
+                        </div>
+                        <div class="education-school">UMMTO, Tizi-Ouzou</div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fab fa-twitter"></i> Twitter</h3>
+                    <div class="twitter-section">
+                        <p>Follow @mayasmaili<br>Tweets by mayasmaili</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Section -->
+            <section id="home" class="content-section active">
+                <h1 class="page-title">Data & Software Engineer - Innovation en IA et Systèmes Intelligents</h1>
+                
+                <div class="content-card">
+                        <p>
+                        <strong>Maya Smaili</strong> est <strong>ingénieure Data & Intelligence Artificielle</strong>, titulaire de 
+                        <strong>deux Masters 2 en informatique avancée</strong>. Son expertise couvre l’ingénierie des données,
+                        les systèmes décisionnels, l’intelligence artificielle et le développement de systèmes intelligents
+                        appliqués à des environnements complexes.
+                    </p>
+
+                    <p>
+                        Elle est diplômée d’un <strong>Master 2 en Systèmes Informatiques Intelligents</strong> de l’Université
+                        <strong>Mouloud Mammeri de Tizi-Ouzou</strong>, ainsi que d’un
+                        <strong>Master 2 en Ingénierie Continue pour les Écosystèmes Logiciel et Données (ICE_LD)</strong> de
+                        l’Université <strong>Toulouse Jean Jaurès</strong>, avec une spécialisation en
+                        <strong>Data Engineering</strong>, <strong>Business Intelligence</strong> et
+                        <strong>systèmes décisionnels</strong>.
+                    </p>
+
+                    <p>
+                        Son parcours académique et professionnel s’inscrit à l’interface entre <strong>Data, IA et aide à la décision</strong>.
+                        Elle dispose d’une forte capacité à concevoir des <strong>architectures data robustes</strong>, à intégrer
+                        des <strong>modèles d’intelligence artificielle</strong> et à transformer les données en
+                        <strong>leviers stratégiques</strong>.
+                    </p>
+
+                    <p>
+                        Elle a mené des <strong>travaux de recherche et de mise en œuvre opérationnelle</strong> sur
+                        l’amélioration des systèmes décisionnels, notamment lors de son <strong>alternance en tant que Data Analyst
+                        chez Réseau31</strong>, syndicat mixte de l’eau et de l’assainissement de la Haute-Garonne.
+                    </p>
+
+                    <p>
+                        Elle a également été <strong>stagiaire chercheuse au CERIST</strong>
+                        (Centre de Recherche sur l’Information Scientifique et Technique), où elle a travaillé sur la
+                        <strong>conception d’un chatbot de recommandation touristique</strong>, dans le cadre d’un
+                        <strong>projet de développement national</strong>.
+                    </p>
+
+                    <p>
+                        Par ailleurs, Maya s’est engagée activement dans l’écosystème technologique et scientifique.
+                        Elle a été <strong>responsable événementielle du Google Developer Student Club (GDSC)</strong>
+                        de l’UMMTO entre <strong>2023 et 2024</strong>, et a rejoint l’
+                        <strong>International Research Laboratory in AI</strong> en <strong>2023</strong>,
+                        renforçant ainsi son ancrage dans la recherche, l’innovation et la diffusion des savoirs.
+                    </p>
+
+                    <div class="home-subtitle">Projets de Recherche Innovants</div>
+                    <p>
+                        Ses projets académiques incluent le développement d'un <strong>chatbot de recommandation 
+                        touristique avec dispositifs IoT</strong>, un <strong>système d'aide au diagnostic 
+                        du cancer du sein dans la MTC</strong> utilisant l'analyse de la langue par IA (YOLO et XGBoost),
+                        ainsi qu'une <strong>serre intelligente IoT</strong> pour l'agriculture de précision 
+                        avec monitoring environnemental automatisé et contrôle intelligent des cultures.
+                    </p>
+
+                    <div class="home-subtitle">Expertise Technique</div>
+                    <p>
+                        <strong>Langages :</strong> Python (Pandas, NumPy), SQL, HTML/CSS, PHP<br>
+                        <strong>IA & ML :</strong> Machine Learning, NLP, Vision Artificielle, Deep Learning<br>
+                        <strong>Data & BI :</strong> Talend ETL, Power BI, PostgreSQL, Oracle, SQL Server<br>
+                        <strong>Web & Dev :</strong> Django, Streamlit, Git, DevOps, Méthodes Agiles<br>
+                        <strong>IoT & Embarqué :</strong> Arduino, ESP32, Node-Red, MQTT, Capteurs<br>
+                        <strong>Automatisation :</strong> SPARQL, OWL, Protégé, Systèmes de contrôle
+                    </p>
+
+                    <div class="home-subtitle">Vision et Impact</div>
+                    <p>
+                        L'approche de Maya combine l'expertise technique en data science avec une vision 
+                        innovante des systèmes intelligents. Elle aspire à développer des solutions 
+                        technologiques qui créent un impact positif dans l'agriculture, la santé et 
+                        l'environnement, en utilisant l'IA et l'IoT pour résoudre des défis concrets.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="content-section">
+                <h1 class="page-title">Projects</h1>
+                
+                <div class="projects-filter">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">IA & ML</button>
+                    <button class="filter-btn">Data Engineering</button>
+                    <button class="filter-btn">IoT</button>
+                    <button class="filter-btn">Agriculture Tech</button>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Serre Intelligente Project -->
+                    <div class="project-card" onclick="openModal('project1')">
+                        <div class="project-image">
+                            <img src="Réalisation_final.jpg" alt="Serre Intelligente IoT - Vue d'ensemble du système">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Serre Intelligente IoT</h3>
+                            <p class="project-description">
+                                Système IoT automatisé pour la gestion intelligente d'une serre agricole 
+                                avec capteurs environnementaux, contrôle automatique et monitoring en temps réel.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Chatbot IoT Project -->
+                    <div class="project-card" onclick="openModal('project2')">
+                        <div class="project-image">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Chatbot Touristique IoT</h3>
+                            <p class="project-description">
+                                Système intelligent de recommandation touristique intégrant des dispositifs IoT 
+                                pour assurer la sécurité des touristes. Utilise NLP et systèmes de recommandation.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Cancer Diagnosis Project -->
+                    <div class="project-card" onclick="openModal('project3')">
+                        <div class="project-image">
+                            <i class="fas fa-microscope"></i>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Diagnostic IA - Cancer du Sein (MTC)</h3>
+                            <p class="project-description">
+                                Système hybride d'aide au diagnostic basé sur l'analyse de la langue 
+                                selon la Médecine Traditionnelle Chinoise. Utilise YOLO et XGBoost 
+                                avec interface web Streamlit.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ODS Project -->
+                    <div class="project-card" onclick="openModal('project4')">
+                        <div class="project-image">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Operating Data Store</h3>
+                            <p class="project-description">
+                                Amélioration du système décisionnel existant via la conception d'un ODS, 
+                                développement d'ETL Talend et optimisation des processus métier.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Auto-école Project -->
+                    <div class="project-card" onclick="openModal('project5')">
+                        <div class="project-image">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Gestion Auto-École</h3>
+                            <p class="project-description">
+                                Application web complète développée avec Django pour la gestion 
+                                administrative d'une auto-école avec base de données PostgreSQL.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section id="experience" class="content-section">
+                <h1 class="page-title">Experience</h1>
+                
+                <div class="timeline-container content-card">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="experience-card">
+                                <h3 class="experience-title">Data Analyst Junior (Alternance)</h3>
+                                <div class="experience-company">Réseau31 - Syndicat Mixte de l'Eau et de l'Assainissement de Haute-Garonne</div>
+                                <div class="experience-date">Déc 2024 - Présent • Toulouse, France</div>
+                                
+                                <div class="experience-description">
+                                    <p><strong>Responsabilités principales :</strong></p>
+                                    <ul>
+                                        <li>Analyse et compréhension des données sources du système décisionnel existant</li>
+                                        <li>Conception et développement d'un Operating Data Store (ODS) pour optimiser les processus</li>
+                                        <li>Développement d'ETL avec Talend pour l'extraction, transformation et chargement de données</li>
+                                        <li>Fiabilisation des restitutions et analyses pour améliorer les prises de décision métier</li>
+                                        <li>Tests et évaluation de différents outils BI pour optimiser les reporting</li>
+                                        <li>Collaboration avec les équipes techniques et métier pour les spécifications</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="experience-card">
+                                <h3 class="experience-title">Ingénieur en Bases de Données</h3>
+                                <div class="experience-company">Administration Faculté Génie Construction - UMMTO</div>
+                                <div class="experience-date">Oct 2019 - Oct 2020 • Tizi-Ouzou, Algérie</div>
+                                
+                                <div class="experience-description">
+                                    <p><strong>Réalisations principales :</strong></p>
+                                    <ul>
+                                        <li>Conception et développement d'une application de suivi des attestations provisoires de succès LMD</li>
+                                        <li>Modélisation complète de la base de données avec Microsoft SQL Server Management Studio</li>
+                                        <li>Gestion et administration de la base de données en production</li>
+                                        <li>Formation des utilisateurs finaux et documentation technique</li>
+                                        <li>Optimisation des requêtes et performance de la base de données</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CV Section -->
+            <section id="cv" class="content-section">
+                <h1 class="page-title">Curriculum Vitae</h1>
+                
+                <div class="content-card cv-section">
+                    <a href="Ingénieur IA et Data____ (1).pdf" class="download-btn" download>
+                        <i class="fas fa-download"></i>
+                        Télécharger CV complet
+                    </a>
+                    
+                    <!-- Aperçu du CV -->
+                    <div class="cv-preview">
+                        <iframe src="Ingénieur IA et Data____ (1).pdf#toolbar=0&navpanes=0&scrollbar=0" 
+                                type="application/pdf">
+                            <div class="cv-preview-fallback">
+                                <i class="fas fa-file-pdf"></i>
+                                <p>Aperçu PDF non disponible dans ce navigateur</p>
+                                <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                                    Cliquez sur "Télécharger CV complet" pour voir le document
+                                </p>
+                            </div>
+                        </iframe>
+                    </div>
+                    
+                    <p class="mt-2" style="color: var(--text-light); text-align: center;">
+                        Version PDF mise à jour - Janvier 2025
+                    </p>
+                </div>
+            </section>
+
+            <!-- Fun Section -->
+            <section id="fun" class="content-section">
+                <h1 class="page-title">Fun</h1>
+                
+                <div class="content-card">
+                    <p class="fun-intro">
+                        "Je suis très fière de pratiquer le kick-boxing et d'apprendre le piano. 
+                        J'aime participer aux événements technologiques et contribuer à la communauté tech."
+                    </p>
+
+                    <div class="fun-gallery">
+                        <div class="fun-item">
+                            <div class="fun-image">
+                                <i class="fas fa-fist-raised"></i>
+                            </div>
+                            <div class="fun-caption">[Kick Boxing Training]</div>
+                        </div>
+                        
+                        <div class="fun-item">
+                            <div class="fun-image">
+                                <i class="fas fa-music"></i>
+                            </div>
+                            <div class="fun-caption">[Piano Practice]</div>
+                        </div>
+                        
+                        <div class="fun-item">
+                            <div class="fun-image">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="fun-caption">[Google Developer Events]</div>
+                        </div>
+
+                        <div class="fun-item">
+                            <div class="fun-image">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div class="fun-caption">[Smart Agriculture Projects]</div>
+                        </div>
+                    </div>
+
+                    <div class="home-subtitle">Activités & Certifications</div>
+                    <p style="color: var(--text-light);">
+                        <strong>Leadership & Communauté :</strong> Responsable événementielle Google Developer Student Club UMMTO (2023-2024)<br>
+                        <strong>Certifications :</strong> Introduction à l'IA générative (Google Cloud 2023), CISCO Networking Academy CCNAV7, Compétences Deep Learning (NVIDIA 2022)<br>
+                        <strong>Formations :</strong> Maintenance informatique et installation réseau, Infographie Photoshop & Illustrator<br>
+                        <strong>Passions :</strong> Kick-boxing, Piano (niveau débutant), Veille technologique IA et innovations numériques
+                    </p>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="content-section">
+                <h1 class="page-title">Contact</h1>
+                
+                <div class="contact-layout">
+                    <div class="contact-form">
+                        <form>
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" placeholder="Votre nom complet">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="votre.email@exemple.com">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" placeholder="Décrivez votre projet ou votre demande..."></textarea>
+                            </div>
+                            
+                            <div class="recaptcha">
+                                <i class="fas fa-shield-alt" style="margin-right: 0.5rem;"></i>
+                                Je ne suis pas un robot [reCAPTCHA]
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane" style="margin-right: 0.5rem;"></i>
+                                Envoyer le message
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email professionnel</strong><br>
+                                <a href="mailto:mayasmaili26@gmail.com">mayasmaili26@gmail.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Téléphone</strong><br>
+                                <a href="tel:+33748539644">+33 (0)7.48.53.96.44</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Localisation</strong><br>
+                                9 rue luce boyals, Toulouse 31300, France
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-calendar"></i>
+                            <div>
+                                <strong>Disponibilité</strong><br>
+                                <a href="#">Prendre rendez-vous</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fab fa-linkedin"></i>
+                            <div>
+                                <strong>LinkedIn</strong><br>
+                                <a href="https://www.linkedin.com/in/maya-smaili14/">Connectons-nous !</a>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fab fa-github"></i>
+                            <div>
+                                <strong>GitHub</strong><br>
+                                <a href="https://github.com/Maya-crypto">Voir mes projets</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Project Modals -->
+    <div id="project1" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-seedling"></i> Serre Intelligente IoT - Agriculture de Précision</h3>
+                <button class="modal-close" onclick="closeModal('project1')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>Vue d'ensemble du Projet</h4>
+                    <p>Projet académique réalisé dans le cadre du Master SII à l'UMMTO (Module : Intelligence Artificielle des Objets). Développement d'un système IoT complet pour l'automatisation et le monitoring intelligent d'une serre agricole multi-zones. Ce projet combine capteurs environnementaux avancés, actionneurs automatiques et interface de contrôle en temps réel pour optimiser les conditions de croissance de 4 types de cultures différentes.</p>
+                    <p><strong>Équipe projet :</strong> LEMDANI Koceila, SMAILI Maya, AIT MESSAOUD Lina, OULD TALEB Dyhia</p>
+                    
+
+                    
+                    <!-- Ajout de l'image de la serre dans la modal -->
+                    <img src="Réalisation_final.jpg" alt="Serre Intelligente IoT - Système complet" class="modal-project-image">
+                </div>
+
+                <div class="modal-section">
+                    <h4>Architecture Multi-Zones Intelligente</h4>
+                    <ul>
+                        <li><strong>Zone 1 :</strong> Épinards - Conditions optimisées pour légumes verts</li>
+                        <li><strong>Zone 2 :</strong> Fraises - Environnement contrôlé pour fruits délicats</li>
+                        <li><strong>Zone 3 :</strong> Carottes - Monitoring spécialisé légumes racines</li>
+                        <li><strong>Zone 4 :</strong> Tomates - Gestion avancée pour solanacées</li>
+                        <li>Base de données InfluxDB stockant les paramètres optimaux pour chaque culture</li>
+                        <li>Adaptation automatique des seuils selon le type de plante</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Système de Capteurs et Actionneurs</h4>
+                    <ul>
+                        <li><strong>Capteurs environnementaux :</strong>
+                            <ul>
+                                <li>DHT11 - Température et humidité de l'air</li>
+                                <li>Capteur d'humidité de sol - Niveau d'hydratation du substrat</li>
+                                <li>Photorésistance (LDR) - Mesure de luminosité ambiante</li>
+                                <li>Capteur de niveau d'eau - Monitoring réservoir d'irrigation</li>
+                            </ul>
+                        </li>
+                        <li><strong>Système d'actionnement intelligent :</strong>
+                            <ul>
+                                <li>Pompe à eau automatique (déclenchement si humidité sol < seuil)</li>
+                                <li>Servomoteur fenêtre - Ventilation basée sur météo externe</li>
+                                <li>Servomoteur porte - Accès sécurisé par code PIN (1234)</li>
+                                <li>LEDs d'éclairage - Complément lumineux automatique</li>
+                                <li>Écran LCD I2C + Clavier 4x4 - Interface locale</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Technologies et Implémentation</h4>
+                    <ul>
+                        <li><strong>Microcontrôleur :</strong> ESP32 (38 pins) - Cœur du système IoT</li>
+                        <li><strong>Programmation :</strong> Arduino IDE avec bibliothèques spécialisées (DHT.h, ESP32Servo.h, LiquidCrystal_I2C.h)</li>
+                        <li><strong>Communication :</strong> Wi-Fi pour transmission de données en temps réel</li>
+                        <li><strong>Orchestration :</strong> Node-RED pour flux de données et logique métier</li>
+                        <li><strong>Base de données :</strong> InfluxDB pour stockage et historisation des données</li>
+                        <li><strong>Interface utilisateur :</strong> Dashboard Node-RED responsive avec widgets personnalisés</li>
+                        <li><strong>Intégration météo :</strong> API OpenWeatherMap pour décisions automatiques</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Fonctionnalités Avancées</h4>
+                    <ul>
+                        <li><strong>Arrosage intelligent :</strong> Déclenchement automatique basé sur l'humidité du sol (seuil > 3000)</li>
+                        <li><strong>Ventilation climatique :</strong> Ouverture fenêtre si température externe < 20°C</li>
+                        <li><strong>Éclairage adaptatif :</strong> Activation LEDs si luminosité < 100 lux</li>
+                        <li><strong>Sécurité d'accès :</strong> Système de verrouillage par code PIN avec affichage LCD</li>
+                        <li><strong>Monitoring temps réel :</strong> Dashboard multi-zones avec graphiques et alertes</li>
+                        <li><strong>Historisation :</strong> Stockage continu pour analytics et optimisation</li>
+                        <li><strong>Mode manuel/automatique :</strong> Basculement entre contrôle utilisateur et IA</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Résultats et Performance</h4>
+                    <ul>
+                        <li><strong>Automatisation complète :</strong> Réduction de 90% des interventions manuelles</li>
+                        <li><strong>Optimisation ressources :</strong> Économie d'eau grâce à l'arrosage ciblé</li>
+                        <li><strong>Monitoring 24/7 :</strong> Surveillance continue sans intervention humaine</li>
+                        <li><strong>Réactivité système :</strong> Réponse en temps réel aux changements environnementaux</li>
+                        <li><strong>Interface intuitive :</strong> Dashboard accessible à distance via web</li>
+                        <li><strong>Évolutivité :</strong> Architecture modulaire permettant l'ajout de nouvelles zones</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Spécifications Techniques de la Maquette</h4>
+                    <ul>
+                        <li><strong>Dimensions :</strong> Base 50cm×50cm, Surface verre 25cm×35cm, Hauteur 30cm</li>
+                        <li><strong>Structure :</strong> Châssis bois avec parois verre pour effet de serre</li>
+                        <li><strong>Alimentation :</strong> ESP32 + pile 9V pour pompe</li>
+                        <li><strong>Connectivité :</strong> Wi-Fi pour transmission données vers Node-RED</li>
+                        <li><strong>Stockage :</strong> Base de données InfluxDB locale avec interface web</li>
+                        <li><strong>Code d'accès sécurisé :</strong> PIN 1234 pour déverrouillage porte</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Impact Pédagogique et Professionnel</h4>
+                    <p>Ce projet a permis d'approfondir les connaissances en IoT, automatisation et agriculture de précision. Il illustre parfaitement l'application concrète de l'intelligence artificielle dans l'agriculture moderne, avec une approche pratique combinant hardware, software et interface utilisateur. Les compétences acquises incluent la programmation embarquée, l'intégration de capteurs, la gestion de bases de données temps réel et le développement d'interfaces web responsives.</p>
+                </div>
+          
+                <!-- Section de prévisualisation du rapport -->
+                <div class="modal-section">
+                    <h4>Documentation du Projet</h4>
+                    <div class="project-pdf-preview">
+                        <iframe src="rapport_Serre Intelligente.pdf" 
+                                type="application/pdf">
+                            <div class="pdf-preview-fallback">
+                                <i class="fas fa-file-pdf"></i>
+                                <p>Aperçu PDF non disponible dans ce navigateur</p>
+                                <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                                    Utilisez les boutons ci-dessus pour télécharger les documents
+                                </p>
+                            </div>
+                        </iframe>
+                    </div>
+                </div>
+                                          <!-- Boutons de téléchargement -->
+                    <div class="project-download-section">
+                        <a href="rapport_Serre Intelligente.pdf" class="project-download-btn" download>
+                            <i class="fas fa-file-pdf"></i>
+                            Télécharger le Rapport Complet
+                        </a>
+            
+                    </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="project2" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-robot"></i> Chatbot de Recommandation Touristique avec IoT</h3>
+                <button class="modal-close" onclick="closeModal('project2')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>Vue d'ensemble</h4>
+                    <p>Ce projet innovant combine l'intelligence artificielle et l'Internet des Objets pour créer un système complet d'assistance touristique. Le chatbot utilise le traitement du langage naturel pour comprendre les demandes des touristes et fournit des recommandations personnalisées, tout en intégrant des dispositifs IoT pour assurer leur sécurité.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Objectifs du Projet</h4>
+                    <ul>
+                        <li>Développer un système de recommandation touristique intelligent</li>
+                        <li>Intégrer des capteurs IoT pour le suivi et la sécurité</li>
+                        <li>Créer une interface conversationnelle naturelle</li>
+                        <li>Assurer la géolocalisation et l'assistance d'urgence</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Technologies Utilisées</h4>
+                    <ul>
+                        <li><strong>NLP :</strong> Traitement du langage naturel pour la compréhension des requêtes</li>
+                        <li><strong>Python :</strong> Développement du backend et des algorithmes ML</li>
+                        <li><strong>Arduino :</strong> Développement des capteurs IoT</li>
+                        <li><strong>Système de Recommandation :</strong> Algorithmes de filtrage collaboratif</li>
+                    </ul>
+                </div>
+
+                <div class="placeholder-content">
+                    <p>📝 <strong>Section à compléter :</strong> Détails techniques, architecture, résultats obtenus, captures d'écran, etc.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="project3" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-microscope"></i> Système d'aide au Diagnostic du Cancer du Sein dans la Médecine Traditionnelle Chinoise</h3>
+                <button class="modal-close" onclick="closeModal('project3')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>Vue d'ensemble du Projet</h4>
+                    <p>Projet de fin d'études Master SII réalisé par <strong>SMAILI Maya</strong> et <strong>MORSLI Manel</strong>, encadrées par <strong>Mme YESLI Yasmine</strong> à l'UMMTO (2024/2025). Ce système innovant combine l'intelligence artificielle moderne avec les principes millénaires de la Médecine Traditionnelle Chinoise (MTC) pour créer un outil d'aide au diagnostic du cancer du sein basé sur l'analyse de la langue.</p>
+                    <p><strong>Problématique centrale :</strong> Comment concevoir un système intelligent capable d'interpréter automatiquement l'état de la langue pour contribuer au diagnostic du cancer du sein, selon les principes de la MTC ?</p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Approche et Innovation</h4>
+                    <ul>
+                        <li><strong>Diagnostic par la langue (舌診) :</strong> En MTC, la langue est considérée comme le miroir de la santé interne, reflétant l'état des organes et des méridiens</li>
+                        <li><strong>Liaison méridiens-cancer :</strong> Étude approfondie de la connexion entre les caractéristiques de la langue et les pathologies du cancer du sein selon la MTC</li>
+                        <li><strong>Système hybride :</strong> Première intégration de YOLO pour la détection avec Machine Learning pour la classification dans le contexte MTC</li>
+                        <li><strong>16 caractéristiques MTC :</strong> Détection automatique de fissures, ecchymoses, enduits, couleurs, et autres signes pathologiques</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Architecture Modulaire de MTC Diagnostic Pro</h4>
+                    <img src="Architecture complete.png" alt="Architecture modulaire YOLO_BCTCM " class="modal-project-image">
+                    <p style="text-align: center; color: var(--text-light); font-size: 0.9rem; margin-top: 0.5rem;">
+                        <em>Architecture en 4 modules : détection de langue (YOLOv8), extraction de caractéristiques (YOLOv11), classification (XGBoost) et cartographie MTC</em>
+                    </p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Dataset "Tongue_MTCBC_Hope"</h4>
+                    <p><strong>Contraintes identifiées :</strong></p>
+                    <ul>
+                        <li>Absence totale de base de données publique adaptée au diagnostic par la langue</li>
+                        <li>Impossibilité d'obtenir des données cliniques (éthique & logistique)</li>
+                        <li>Nécessité de collaboration avec praticiens MTC et oncologues</li>
+                    </ul>
+                    <p><strong>Solution innovante :</strong> Génération d'images réalistes avec l'IA générative et prompts médicaux spécialisés</p>
+                    
+                    <img src="trail3.png" alt="Dataset Tongue_MTCBC_Hope" class="modal-project-image">
+                    <p style="text-align: center; color: var(--text-light); font-size: 0.9rem; margin-top: 0.5rem;">
+                        <em>Dataset généré : 67 images (21 réelles + 46 générées par IA) - 3 catégories : Saine, Précoce (EBC), Avancé (ABC)</em>
+                    </p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Technologies et Implémentation</h4>
+                    <ul>
+                        <li><strong>Détection de la langue :</strong> YOLOv8 pour localiser précisément la langue dans l'image</li>
+                        <li><strong>Extraction de caractéristiques :</strong> YOLOv11 entraîné pour détecter 16 anomalies MTC spécifiques</li>
+                        <li><strong>Classification :</strong> XGBoost pour prédire le stade de la maladie à partir de 67 features extraites</li>
+                        <li><strong>Interface :</strong> Streamlit + Plotly pour visualisation interactive et cartographie MTC</li>
+                        <li><strong>Traitement d'image :</strong> OpenCV + PIL pour normalisation et prétraitement</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Interface de l'Application MTC Diagnostic Pro</h4>
+                    <img src="interface.png" alt="Interface MTC Diagnostic Pro" class="modal-project-image">
+                    <p style="text-align: center; color: var(--text-light); font-size: 0.9rem; margin-top: 0.5rem;">
+                        <em>Interface moderne avec thème rose pâle, symboles chinois et workflow en 3 étapes : Capture → Analyse IA → Diagnostic</em>
+                    </p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Résultats et Performance</h4>
+                    <img src="20.png" alt="Test sur langue stade avancé" class="modal-project-image">
+                    <p style="text-align: center; color: var(--text-light); font-size: 0.9rem; margin-top: 0.5rem;">
+                        <em>Exemple de diagnostic : Stade avancé (ABC) détecté avec 92.6% de confiance - Visualisation des zones pathologiques et cartographie MTC</em>
+                    </p>
+                    
+                    <ul>
+                        <li><strong>Précision globale :</strong> 92.6% de confiance sur les cas de test</li>
+                        <li><strong>Détections multiples :</strong> Jusqu'à 10 caractéristiques pathologiques identifiées simultanément</li>
+                        <li><strong>Cartographie MTC :</strong> Localisation précise selon les zones Foie-VB, Rate-Estomac, Cœur-Poumon</li>
+                        <li><strong>Temps de traitement :</strong> < 3 secondes pour analyse complète</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Caractéristiques Détectées selon la MTC</h4>
+                    <p>Le système identifie et analyse 16 caractéristiques pathologiques :</p>
+                    <ul>
+                        <li><strong>Anomalies de surface :</strong> Fissures, ecchymoses, points rouges (red_dots)</li>
+                        <li><strong>Enduits pathologiques :</strong> Enduit jaune (chaleur), enduit blanc épais (froid-humidité)</li>
+                        <li><strong>Couleurs anormales :</strong> Rouge foncé (chaleur), pâle (déficience), violacée (stase)</li>
+                        <li><strong>Texture :</strong> Langue gonflée, marques de dents, surface sèche</li>
+                        <li><strong>Salive :</strong> Excessive (humidité) ou absente (sécheresse)</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Impact et Perspectives</h4>
+                    <p>Ce projet pionnier ouvre la voie à l'intégration de la MTC dans les systèmes de diagnostic assisté par IA. Il démontre la faisabilité d'automatiser l'analyse de la langue, pratique millénaire de la médecine chinoise, tout en respectant ses principes fondamentaux. Les résultats prometteurs encouragent le développement de systèmes hybrides combinant sagesse traditionnelle et technologie moderne.</p>
+                    <p><strong>Contributions principales :</strong></p>
+                    <ul>
+                        <li>Premier dataset dédié au diagnostic du cancer du sein par la langue en MTC</li>
+                        <li>Architecture hybride YOLO + ML adaptée au contexte médical traditionnel</li>
+                        <li>Plateforme web accessible pour praticiens MTC et patients</li>
+                        <li>Documentation bilingue français-chinois pour diffusion internationale</li>
+                    </ul>
+                </div>
+
+                <!-- Boutons de téléchargement et accès -->
+                <div class="project-download-section">
+                    <a href="presentation_diagnostic_cancer.pdf" class="project-download-btn" download>
+                        <i class="fas fa-file-powerpoint"></i>
+                        Télécharger la Présentation
+                    </a>
+                    <a href="rapport_diagnostic_cancer.pdf" class="project-download-btn secondary" download>
+                        <i class="fas fa-file-pdf"></i>
+                        Télécharger le Mémoire Complet
+                    </a>
+                    <a href="https://mtc-diagnostic-pro.streamlit.app" class="project-download-btn" target="_blank" style="background: #2563eb;">
+                        <i class="fas fa-globe"></i>
+                        Accéder à l'Application
+                    </a>
+                </div>
+
+                <!-- Section de prévisualisation de la présentation -->
+                <div class="modal-section">
+                    <h4>Présentation du Projet</h4>
+                    <div class="project-pdf-preview">
+                        <iframe src="presentation_diagnostic_cancer.pdf" 
+                                type="application/pdf">
+                            <div class="pdf-preview-fallback">
+                                <i class="fas fa-file-pdf"></i>
+                                <p>Aperçu PDF non disponible dans ce navigateur</p>
+                                <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                                    Utilisez les boutons ci-dessus pour télécharger les documents
+                                </p>
+                            </div>
+                        </iframe>
+                    </div>
+                </div>
+
+
+                <!-- Section de prévisualisation de la rapport -->
+                <div class="modal-section">
+                    <h4>Rapport du Projet</h4>
+                    <div class="project-pdf-preview">
+                        <iframe src="rapport_diagnostic_cancer.pdf" 
+                                type="application/pdf">
+                            <div class="pdf-preview-fallback">
+                                <i class="fas fa-file-pdf"></i>
+                                <p>Aperçu PDF non disponible dans ce navigateur</p>
+                                <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                                    Utilisez les boutons ci-dessus pour télécharger les documents
+                                </p>
+                            </div>
+                        </iframe>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="project4" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-database"></i> Operating Data Store - Réseau31</h3>
+                <button class="modal-close" onclick="closeModal('project4')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>Contexte du Projet</h4>
+                    <p>Projet d'alternance chez Réseau31 visant à moderniser et optimiser le système décisionnel existant. L'objectif est de créer un Operating Data Store (ODS) pour améliorer la qualité des données et faciliter les prises de décision métier dans le secteur de l'eau et de l'assainissement.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Composantes Principales</h4>
+                    <ul>
+                        <li>Analyse approfondie des données sources existantes</li>
+                        <li>Conception et implémentation d'un ODS</li>
+                        <li>Développement d'ETL avec Talend</li>
+                        <li>Mise en place de l'historisation des données</li>
+                        <li>Tests et évaluation de différents outils BI</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Technologies et Outils</h4>
+                    <ul>
+                        <li><strong>Talend :</strong> Plateforme ETL pour l'intégration de données</li>
+                        <li><strong>Data Warehouse :</strong> Architecture d'entrepôt de données</li>
+                        <li><strong>SQL :</strong> Requêtage et manipulation de données</li>
+                        <li><strong>Power BI :</strong> Outils de visualisation et reporting</li>
+                    </ul>
+                </div>
+
+                <div class="placeholder-content">
+                    <p>📝 <strong>Section à compléter :</strong> Architecture détaillée, défis techniques rencontrés, métriques d'amélioration, captures d'écran des tableaux de bord, etc.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="project5" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-car"></i> Application de Gestion d'Auto-École</h3>
+                <button class="modal-close" onclick="closeModal('project5')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>Description du Projet</h4>
+                    <p>Développement complet d'une application web pour la gestion administrative d'une auto-école. Ce projet couvre tous les aspects de la gestion : élèves, moniteurs, véhicules, planning des cours, examens et facturation.</p>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Fonctionnalités Principales</h4>
+                    <ul>
+                        <li>Gestion des élèves et de leur progression</li>
+                        <li>Planning des cours théoriques et pratiques</li>
+                        <li>Suivi des véhicules et maintenance</li>
+                        <li>Gestion des moniteurs et de leurs disponibilités</li>
+                        <li>Module de facturation et paiements</li>
+                        <li>Interface d'administration complète</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Stack Technique</h4>
+                    <ul>
+                        <li><strong>Backend :</strong> Django (Python) pour la logique métier</li>
+                        <li><strong>Frontend :</strong> HTML5, CSS3, JavaScript</li>
+                        <li><strong>Base de données :</strong> PostgreSQL</li>
+                        <li><strong>Architecture :</strong> MVC (Model-View-Controller)</li>
+                    </ul>
+                </div>
+
+                <div class="placeholder-content">
+                    <p>📝 <strong>Section à compléter :</strong> Diagrammes UML, captures d'écran de l'interface, architecture de la base de données, challenges techniques, etc.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ======================
+        // SIDEBAR TOGGLE FUNCTIONS
+        // ======================
+        function toggleSidebar() {
+            const mainLayout = document.getElementById('main-layout');
+            const icon = document.getElementById('sidebar-toggle-icon');
+            
+            if (mainLayout.classList.contains('sidebar-collapsed')) {
+                // Show sidebar
+                mainLayout.classList.remove('sidebar-collapsed');
+                icon.className = 'fas fa-chevron-left';
+            } else {
+                // Hide sidebar
+                mainLayout.classList.add('sidebar-collapsed');
+                icon.className = 'fas fa-chevron-right';
+            }
+        }
+
+        // ======================
+        // NAVIGATION FUNCTIONS
+        // ======================
+        function showSection(sectionId, navLink) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from desktop nav links
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            // Show selected section and activate nav link
+            document.getElementById(sectionId).classList.add('active');
+            if (navLink) navLink.classList.add('active');
+        }
+
+        function showSectionMobile(sectionId, navLink) {
+            showSection(sectionId, null);
+            
+            // Remove active class from mobile nav links
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            mobileNavLinks.forEach(link => link.classList.remove('active'));
+            
+            // Activate mobile nav link
+            if (navLink) navLink.classList.add('active');
+            
+            // Also update desktop nav
+            const desktopNavLink = document.querySelector(`.nav-link[href="#${sectionId}"]`);
+            if (desktopNavLink) {
+                const desktopNavLinks = document.querySelectorAll('.nav-link');
+                desktopNavLinks.forEach(link => link.classList.remove('active'));
+                desktopNavLink.classList.add('active');
+            }
+            
+            // Close mobile menu
+            closeMobileMenu();
+        }
+
+        // ======================
+        // MOBILE MENU FUNCTIONS
+        // ======================
+        function toggleMobileMenu() {
+            const overlay = document.getElementById('mobile-nav-overlay');
+            const icon = document.getElementById('mobile-menu-icon');
+            
+            if (overlay.classList.contains('show')) {
+                closeMobileMenu();
+            } else {
+                openMobileMenu();
+            }
+        }
+
+        function openMobileMenu() {
+            const overlay = document.getElementById('mobile-nav-overlay');
+            const icon = document.getElementById('mobile-menu-icon');
+            
+            overlay.classList.add('show');
+            icon.className = 'fas fa-times';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            const overlay = document.getElementById('mobile-nav-overlay');
+            const icon = document.getElementById('mobile-menu-icon');
+            
+            overlay.classList.remove('show');
+            icon.className = 'fas fa-bars';
+            document.body.style.overflow = 'auto';
+        }
+
+        // ======================
+        // THEME FUNCTIONS
+        // ======================
+        function toggleThemeDropdown() {
+            const dropdown = document.getElementById('theme-dropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        function setTheme(theme) {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (theme === 'dark') {
+                body.classList.add('dark-mode');
+                themeIcon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            } else if (theme === 'light') {
+                body.classList.remove('dark-mode');
+                themeIcon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            } else {
+                // Auto theme based on system preference
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    body.classList.add('dark-mode');
+                    themeIcon.className = 'fas fa-sun';
+                } else {
+                    body.classList.remove('dark-mode');
+                    themeIcon.className = 'fas fa-moon';
+                }
+                localStorage.setItem('theme', 'auto');
+            }
+            
+            // Close dropdown
+            document.getElementById('theme-dropdown').classList.remove('show');
+        }
+
+        // ======================
+        // MODAL FUNCTIONS
+        // ======================
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // ======================
+        // EVENT LISTENERS
+        // ======================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            setTheme(savedTheme);
+            
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function(event) {
+                // Theme dropdown
+                const themeToggle = document.querySelector('.theme-toggle');
+                const themeDropdown = document.getElementById('theme-dropdown');
+                
+                if (!themeToggle.contains(event.target)) {
+                    themeDropdown.classList.remove('show');
+                }
+                
+                // Modal close when clicking outside
+                if (event.target.classList.contains('modal')) {
+                    event.target.classList.remove('show');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    closeMobileMenu();
+                }
+            });
+        });
+
+        // ======================
+        // FILTER FUNCTIONS (Projects)
+        // ======================
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Here you could add actual filtering logic
+                    console.log('Filter by:', this.textContent);
+                });
+            });
+        });
+
+        // ======================
+        // SMOOTH SCROLLING
+        // ======================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        
+
+ document.addEventListener("DOMContentLoaded", function () {
+    const toggleBtn = document.getElementById("chatbot-toggle");
+    const chatbotFrame = document.getElementById("chatbotFrame");
+
+    if (!toggleBtn || !chatbotFrame) {
+        console.error("Chatbot elements not found");
+        return;
+    }
+
+    toggleBtn.addEventListener("click", () => {
+        chatbotFrame.classList.toggle("open");
+        toggleBtn.textContent = chatbotFrame.classList.contains("open") ? "✖" : "💬";
+    });
+});
+
+    </script>
+
+
+<!--/////////////////////////////////////////////////////////////////////-->
+
+<!-- Chatbot Button -->
+<div id="chatbot-toggle">💬</div>
+
+<!-- Chatbot Widget -->
+<iframe
+    id="chatbotFrame"
+    src="chatbot.html"
+    allow="clipboard-write">
+</iframe>
+
+
+
+<!--/////////////////////////////////////////////////////////////////////-->
+</body>
+</html>

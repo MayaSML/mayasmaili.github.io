@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maya AI Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --dark-blue: #1e3a8a;
+            --light-bg: #f8fafc;
+            --white: #ffffff;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border-light: #e5e7eb;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            
+            --dark-bg-main: #0f172a;
+            --dark-bg-card: #1e293b;
+            --dark-text: #f1f5f9;
+            --dark-text-light: #cbd5e1;
+            --dark-border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .chatbot-container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 90vh;
+            max-height: 700px;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #1e40af, #1e3a8a);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-info h2 {
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .header-info p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            background: var(--light-bg);
+        }
+
+        .message {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .message.assistant .message-avatar {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+        }
+
+        .message.user .message-avatar {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+            color: white;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 1rem 1.25rem;
+            border-radius: 16px;
+            line-height: 1.6;
+        }
+
+        .message.assistant .message-content {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-light);
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #1e40af, #1e3a8a);
+            color: white;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 1rem 1.25rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            width: fit-content;
+        }
+
+        .typing-indicator.show {
+            display: block;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: var(--text-light);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+                opacity: 0.4;
+            }
+            30% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        .suggestions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            padding: 0 1rem;
+        }
+
+        .suggestion-chip {
+            background: white;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .suggestion-chip:hover {
+            background: var(--primary-blue);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .chat-input-container {
+            padding: 1.5rem;
+            background: white;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.875rem 1.25rem;
+            border: 2px solid var(--border-light);
+            border-radius: 25px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
+
+        .send-button {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e40af, #1e3a8a);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .send-button:hover:not(:disabled) {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .send-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem;
+            border-left: 4px solid #dc2626;
+        }
+
+        @media (max-width: 768px) {
+            .chatbot-container {
+                height: 100vh;
+                max-height: 100vh;
+                border-radius: 0;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+
+            .suggestions {
+                padding: 0 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+    <div class="chatbot-container">
+        <div class="chatbot-header">
+            <div class="avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="header-info">
+                <h2>Maya AI Assistant</h2>
+                <p><span class="status-indicator"></span>En ligne</p>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message assistant">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <p>👋 Bonjour ! Je suis l'assistant IA de Maya Smaili.</p>
+                    <p>Je peux vous renseigner sur son parcours, ses compétences, ses projets et son expérience professionnelle. Que souhaitez-vous savoir ?</p>
+                    <p>Remarque : pour l'instant je suis au mode test, mes competences ne sont pas encore developpees</p>
+                </div>
+            </div>
+
+            <div class="suggestions">
+                <div class="suggestion-chip" onclick="sendSuggestion('Quelles sont les compétences de Maya ?')">
+                    💡 Compétences
+                </div>
+                <div class="suggestion-chip" onclick="sendSuggestion('Parle-moi de ses projets')">
+                    🚀 Projets
+                </div>
+                <div class="suggestion-chip" onclick="sendSuggestion('Quel est son parcours ?')">
+                    🎓 Parcours
+                </div>
+                <div class="suggestion-chip" onclick="sendSuggestion('Son expérience professionnelle ?')">
+                    💼 Expérience
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-container">
+            <div class="chat-input-wrapper">
+                <input 
+                    type="text" 
+                    class="chat-input" 
+                    id="userInput" 
+                    placeholder="Posez votre question..."
+                    onkeypress="handleKeyPress(event)"
+                >
+                <button class="send-button" onclick="sendMessage()" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const MAYA_CONTEXT = `
+Tu es l'assistant IA personnel de Maya Smaili. Voici les informations sur elle que tu dois utiliser pour répondre aux questions :
+
+PROFIL GÉNÉRAL :
+Maya Smaili est ingénieure Data & Intelligence Artificielle, titulaire de deux Masters 2 en informatique avancée. Son expertise couvre l'ingénierie des données, les systèmes décisionnels, l'intelligence artificielle et le développement de systèmes intelligents appliqués à des environnements complexes.
+
+FORMATION :
+- Master 2 en Systèmes Informatiques Intelligents (SII) - Université Mouloud Mammeri de Tizi-Ouzou (UMMTO), 2025
+- Master 2 en Ingénierie Continue pour les Écosystèmes Logiciel et Données (ICE_LD) - Université Toulouse Jean Jaurès, 2025
+  Spécialisation : Data Engineering, Business Intelligence, systèmes décisionnels
+- Licence Informatique - UMMTO, 2022
+
+EXPÉRIENCE PROFESSIONNELLE :
+1. Data Analyst Junior (Alternance) - Réseau31, Toulouse (Déc 2024 - Présent)
+   - Analyse et compréhension des données sources du système décisionnel
+   - Conception et développement d'un Operating Data Store (ODS)
+   - Développement d'ETL avec Talend
+   - Fiabilisation des restitutions et analyses
+   - Tests et évaluation d'outils BI
+
+2. Ingénieur en Bases de Données - Administration Faculté Génie Construction UMMTO (Oct 2019 - Oct 2020)
+   - Conception d'application de suivi des attestations LMD
+   - Modélisation base de données avec SQL Server
+   - Gestion et administration de bases de données
+
+PROJETS MAJEURS :
+1. Serre Intelligente IoT (2024/2025)
+   - Système IoT automatisé pour agriculture de précision
+   - 4 zones de cultures (épinards, fraises, carottes, tomates)
+   - Capteurs : DHT11, humidité sol, LDR, niveau d'eau
+   - Technologies : ESP32, Node-RED, InfluxDB, Arduino
+   - Automatisation complète avec monitoring 24/7
+
+2. Système de Diagnostic Cancer du Sein - MTC (2024/2025)
+   - Analyse de la langue selon Médecine Traditionnelle Chinoise
+   - YOLOv8 pour détection de langue, YOLOv11 pour extraction de caractéristiques
+   - Classification avec XGBoost
+   - Interface Streamlit avec cartographie MTC
+   - Précision : 92.6%
+   - Dataset "Tongue_MTCBC_Hope" (67 images)
+
+3. Chatbot Touristique IoT
+   - Système de recommandation avec NLP
+   - Dispositifs IoT pour sécurité touristes
+   - Stage chercheur au CERIST
+
+4. Operating Data Store - Réseau31
+   - Amélioration système décisionnel
+   - ETL Talend
+   - Optimisation processus métier
+
+5. Application Gestion Auto-École
+   - Django + PostgreSQL
+   - Gestion complète administrative
+
+COMPÉTENCES TECHNIQUES :
+- Langages : Python (Pandas, NumPy), SQL, HTML/CSS, PHP
+- IA & ML : Machine Learning, NLP, Vision Artificielle, Deep Learning, YOLO, XGBoost
+- Data & BI : Talend ETL, Power BI, PostgreSQL, Oracle, SQL Server
+- Web & Dev : Django, Streamlit, Git, DevOps, Méthodes Agiles
+- IoT & Embarqué : Arduino, ESP32, Node-Red, MQTT, Capteurs
+- Automatisation : SPARQL, OWL, Protégé, Systèmes de contrôle
+
+ACTIVITÉS & ENGAGEMENT :
+- Responsable événementielle Google Developer Student Club (GDSC) UMMTO (2023-2024)
+- Membre International Research Laboratory in AI (2023)
+- Kick-boxing (pratique régulière)
+- Piano (niveau débutant)
+
+CERTIFICATIONS :
+- Introduction à l'IA générative (Google Cloud 2023)
+- CISCO Networking Academy CCNAV7
+- Compétences Deep Learning (NVIDIA 2022)
+
+CONTACT :
+- Email : mayasmaili26@gmail.com
+- Téléphone : +33 7 48 53 96 44
+- LinkedIn : linkedin.com/in/maya-smaili14/
+- GitHub : github.com/Maya-crypto
+- Localisation : Toulouse, France
+
+VISION :
+Maya aspire à développer des solutions technologiques qui créent un impact positif dans l'agriculture, la santé et l'environnement, en utilisant l'IA et l'IoT pour résoudre des défis concrets.
+
+INSTRUCTIONS POUR TES RÉPONSES :
+- Réponds toujours en français de manière professionnelle mais amicale
+- Sois précis et concis
+- Si on te demande quelque chose que tu ne sais pas sur Maya, dis-le honnêtement
+- Mets en avant ses points forts et son expertise unique
+- Reste factuel et basé sur les informations ci-dessus
+- Tu peux suggérer de consulter son CV ou de la contacter pour plus de détails
+`;
+
+        let conversationHistory = [];
+
+        async function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            addMessage(message, 'user');
+            input.value = '';
+            
+            showTypingIndicator();
+            
+            try {
+                const response = await callClaudeAPI(message);
+                hideTypingIndicator();
+                addMessage(response, 'assistant');
+            } catch (error) {
+                hideTypingIndicator();
+                showError("Désolé, une erreur s'est produite. Veuillez réessayer.");
+                console.error('Erreur:', error);
+            }
+        }
+
+        async function callClaudeAPI(userMessage) {
+            conversationHistory.push({
+                role: "user",
+                content: userMessage
+            });
+
+            const response = await fetch("https://api.anthropic.com/v1/messages", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    model: "claude-sonnet-4-20250514",
+                    max_tokens: 1000,
+                    system: MAYA_CONTEXT,
+                    messages: conversationHistory
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error(`Erreur API: ${response.status}`);
+            }
+
+            const data = await response.json();
+            const assistantMessage = data.content[0].text;
+
+            conversationHistory.push({
+                role: "assistant",
+                content: assistantMessage
+            });
+
+            return assistantMessage;
+        }
+
+        function addMessage(text, sender) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.innerHTML = sender === 'user' 
+                ? '<i class="fas fa-user"></i>' 
+                : '<i class="fas fa-robot"></i>';
+            
+            const content = document.createElement('div');
+            content.className = 'message-content';
+            content.innerHTML = `<p>${text.replace(/\n/g, '<br>')}</p>`;
+            
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(content);
+            messagesContainer.appendChild(messageDiv);
+            
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const messagesContainer = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message assistant';
+            typingDiv.id = 'typingIndicator';
+            
+            typingDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="typing-indicator show">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(typingDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            document.getElementById('sendBtn').disabled = true;
+        }
+
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+            document.getElementById('sendBtn').disabled = false;
+        }
+
+        function showError(message) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error-message';
+            errorDiv.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${message}`;
+            messagesContainer.appendChild(errorDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function sendSuggestion(text) {
+            document.getElementById('userInput').value = text;
+            sendMessage();
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+    </script>
+</body>
+</html>
